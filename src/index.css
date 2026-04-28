@@ -1,0 +1,247 @@
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #000;
+}
+
+#root {
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ── Card neon border ─────────────────────────────────────────────────────
+   Uses the background-clip technique: two background layers are stacked.
+   The first (padding-box) fills the interior with solid dark color.
+   The second (border-box) fills the border area with the gradient.
+   No pseudo-elements, no z-index tricks — works everywhere.
+   ──────────────────────────────────────────────────────────────────────── */
+.card-neon-border {
+  border: 2px solid transparent;
+  border-radius: 16px;
+  background:
+    linear-gradient(#0e0b1a, #0e0b1a) padding-box,
+    linear-gradient(135deg, #00e5ff 0%, #b44fff 40%, #ff6b9d 70%, #00e5ff 100%) border-box;
+  box-shadow:
+    0 0 30px rgba(0, 229, 255, 0.15),
+    0 0 60px rgba(180, 79, 255, 0.10),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+/* ── Inputs ───────────────────────────────────────────────────────────── */
+.input-cyan,
+.input-pink {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 8px;
+  outline: none;
+  transition: box-shadow 0.2s;
+  background: #05050f;
+  color: #dde0ff;
+}
+
+.input-cyan {
+  border: 2px solid #00e5ff;
+  box-shadow: inset 0 0 8px rgba(0, 229, 255, 0.06);
+}
+.input-cyan:focus {
+  box-shadow: 0 0 10px #00e5ff, 0 0 22px rgba(0, 229, 255, 0.30),
+              inset 0 0 8px rgba(0, 229, 255, 0.08);
+}
+.input-cyan::placeholder { color: rgba(0, 229, 255, 0.28); }
+
+.input-pink {
+  border: 2px solid #ff6b9d;
+  box-shadow: inset 0 0 8px rgba(255, 107, 157, 0.06);
+}
+.input-pink:focus {
+  box-shadow: 0 0 10px #ff6b9d, 0 0 22px rgba(255, 107, 157, 0.30),
+              inset 0 0 8px rgba(255, 107, 157, 0.08);
+}
+.input-pink::placeholder { color: rgba(255, 107, 157, 0.28); }
+
+/* ── Button — same background-clip technique ──────────────────────────── */
+.btn-enter {
+  border: 2px solid transparent;
+  border-radius: 10px;
+  background:
+    linear-gradient(#0e0b1a, #0e0b1a) padding-box,
+    linear-gradient(90deg, #ffd700 0%, #ff8c00 50%, #ffd700 100%) border-box;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-enter:hover:not(:disabled) {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4), 0 0 40px rgba(255, 140, 0, 0.2);
+  transform: translateY(-2px);
+  filter: brightness(1.2);
+}
+
+.btn-enter:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.image-pixelated {
+  image-rendering: pixelated;
+}
+
+/* ── Star drift ───────────────────────────────────────────────────────── */
+@keyframes starDrift {
+  from { background-position: 0 0; }
+  to   { background-position: 200px 120px; }
+}
+.star-drift {
+  animation: starDrift 40s linear infinite;
+}
+
+/* ── Float animations ─────────────────────────────────────────────────── */
+@keyframes floatA {
+  0%, 100% { transform: translateY(0px)   rotate(0deg);  }
+  50%       { transform: translateY(-20px) rotate(5deg);  }
+}
+@keyframes floatB {
+  0%, 100% { transform: translateY(0px)   rotate(0deg);  }
+  50%       { transform: translateY(-13px) rotate(-5deg); }
+}
+@keyframes floatC {
+  0%, 100% { transform: translateY(0px)   rotate(0deg);  }
+  50%       { transform: translateY(-28px) rotate(7deg);  }
+}
+
+.float-a { animation: floatA 7s   ease-in-out infinite; }
+.float-b { animation: floatB 9s   ease-in-out infinite; }
+.float-c { animation: floatC 5.5s ease-in-out infinite; }
+
+/* ── Avatar frames ────────────────────────────────────────────────────── */
+.avatar-frame {
+  display: inline-block;
+  border-radius: 50%;
+  border: 3px solid;
+  padding: 4px;
+  background: rgba(0, 0, 0, 0.4);
+}
+
+.avatar-bryan  {
+  border-color: #00e5ff;
+  box-shadow: 0 0 12px #00e5ff, 0 0 24px rgba(0, 229, 255, 0.25);
+}
+.avatar-amanda {
+  border-color: #ff6b9d;
+  box-shadow: 0 0 12px #ff6b9d, 0 0 24px rgba(255, 107, 157, 0.25);
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   HOME PAGE STYLES
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ── Navbar fade line ─────────────────────────────────────────────── */
+.nav-fade-line {
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(0, 229, 255, 0.8) 20%,
+    rgba(180, 79, 255, 1) 50%,
+    rgba(255, 107, 157, 0.8) 80%,
+    transparent
+  );
+  box-shadow: 0 0 15px rgba(180, 79, 255, 0.3);
+}
+
+/* ── Navbar links ─────────────────────────────────────────────────── */
+.nav-item {
+  color: #8888bb;
+  transition: color 0.2s, text-shadow 0.2s;
+}
+.nav-item:hover {
+  color: #00e5ff;
+  text-shadow: 0 0 8px #00e5ff;
+}
+.nav-item-active {
+  color: #fff;
+  text-shadow: 0 0 10px #ff6b9d, 0 0 20px #b44fff;
+}
+
+/* ── Game card ────────────────────────────────────────────────────── */
+.game-card {
+  background: linear-gradient(to bottom, #120d22, #0a0815);
+  border: 2px solid rgba(255, 215, 0, 0.38);
+  border-radius: 12px;
+  overflow: hidden;
+  will-change: transform;
+  transform: translateZ(0);
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.game-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 0 22px rgba(255, 215, 0, 0.32), 0 12px 30px rgba(0, 0, 0, 0.65);
+  border-color: rgba(255, 215, 0, 0.70);
+}
+/* ── Challenge card ───────────────────────────────────────────────── */
+.challenge-card {
+  background: linear-gradient(to bottom, #0e0d22, #080815);
+  border: 1.5px solid rgba(0, 200, 255, 0.32);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+.challenge-card:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 0 18px rgba(0, 200, 255, 0.28);
+  border-color: rgba(0, 200, 255, 0.60);
+}
+
+/* ── Story cards ──────────────────────────────────────────────────── */
+.story-card {
+  border-radius: 14px;
+  overflow: hidden;
+  background: #0c0918;
+}
+.story-card-bryan {
+  border: 2px solid rgba(0, 229, 255, 0.45);
+  box-shadow: 0 0 22px rgba(0, 229, 255, 0.12);
+}
+.story-card-amanda {
+  border: 2px solid rgba(255, 107, 157, 0.45);
+  box-shadow: 0 0 22px rgba(255, 107, 157, 0.12);
+}
+
+/* ── Status badges ────────────────────────────────────────────────── */
+.badge-concluido {
+  color: #00e87a;
+  background: rgba(0, 232, 122, 0.12);
+  border: 1px solid rgba(0, 232, 122, 0.38);
+  border-radius: 4px;
+}
+.badge-jogando {
+  color: #ff9a00;
+  background: rgba(255, 154, 0, 0.12);
+  border: 1px solid rgba(255, 154, 0, 0.38);
+  border-radius: 4px;
+}
+.badge-limbado {
+  color: #aaaadd;
+  background: rgba(170, 170, 221, 0.10);
+  border: 1px solid rgba(170, 170, 221, 0.28);
+  border-radius: 4px;
+}
+
+/* ── Progress bar ─────────────────────────────────────────────────── */
+.progress-bar-track {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.progress-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  background: linear-gradient(to right, #00e5ff, #b44fff);
+  transition: width 0.5s ease;
+}
