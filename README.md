@@ -5,7 +5,12 @@
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=for-the-badge&logo=vite)
 
-O **KryptonitaMpeg** é uma plataforma de galeria de conquistas de elite, projetada com uma estética **neon-retro** e interface ultra-fluida. O sistema combina o poder do Firebase com uma experiência de usuário (UX) focada em animações premium e performance instantânea.
+O **KrytonitaMpeg** é uma aplicação para compartilhar conquistas seja ela qual for com seu parceiro(a) de jogo. Por conta da ideia ser fechada para apenas 2 pessoas, não permiti a tela de criar conta. Foi projetado com uma estética **neon-retro** com interface e transições fluídas. O sistema usa o poder do Firebase (firestore e auth) pra combinar uma experiência em tempo real focada na **UX**. 
+A mágica da atualização em tempo real de atualização, exclusão ou adição de uma nova conquista é usando **snapshots** do banco. Por conta a aplicação ser feita para apenas 2 usuários, raramente irá ultrapassar o plano grátis do Firebase + Cloudinary. 
+
+O sistema foi pensado para rodar 100% gratuíto. Não ferindo limites do Firebase, Cloudinary nem Netlify. 
+
+*Isso é apenas um MVP*
 
 ---
 
@@ -15,33 +20,12 @@ O **KryptonitaMpeg** é uma plataforma de galeria de conquistas de elite, projet
 | :--- | :--- | :--- |
 | **Core** | `React 19` + `TypeScript` | Base sólida e tipagem estrita para evitar erros. |
 | **Build Tool** | `Vite 8` | Hot Reload instantâneo e build otimizado. |
-| **Estilização** | `Tailwind CSS` | Design responsivo e utilitário de alta performance. |
+| **Estilização** | `Tailwind CSS` | Design responsivo. |
 | **Animações** | `Framer Motion` | Micro-interações, gestos e transições de rota. |
-| **Backend** | `Firebase` | Firestore (DB), Auth e Storage em tempo real. |
-| **Media** | `Cloudinary` | Gerenciamento e otimização de imagens na nuvem. |
-| **Games API** | `RAWG API` | Enriquecimento de dados sobre jogos e conquistas. |
-| **PWA** | `Vite PWA Plugin` | Experiência de app nativo em dispositivos móveis. |
-
----
-
-## 📁 Arquitetura do Sistema
-
-A estrutura de diretórios foi planejada para escalabilidade e separação clara de responsabilidades:
-
-```bash
-src/
-├── components/
-│   ├── auth/        # Proteção de rotas e lógica de acesso.
-│   ├── gallery/     # Núcleo da galeria (Cards, Modais, Paginação).
-│   ├── layout/      # Estrutura base (Navbar, Sidebar responsiva).
-│   └── shared/      # UI Atoms (Buttons, Inputs, Spinners neon).
-├── config/          # Instâncias do Firebase e Cloudinary.
-├── context/         # AuthContext para estado global do usuário.
-├── services/        # Camada de abstração de APIs e Banco de Dados.
-├── pages/           # Views principais (Dashboard, Gallery, Login).
-├── types/           # Interfaces e Enums do TypeScript.
-└── utils/           # Formatadores e validadores lógicos.
-```
+| **Backend** | `Firebase` | Firestore (DB) para armezenar strings, Cloudinary para image storage em tempo real, Auth e Storage em tempo real. |
+| **Games API** | `RAWG API` | Para sugestão de imagem de capa de jogo caso não queira fazer upload. Preenche a url da imagem baseado na pesquisa. |
+| **Google Books** | `RAWG API` | Para sugestão de imagem de capa de livro caso não queira fazer upload. Preenche a url da imagem baseado em na pesquisa. |
+| **PWA** | `Vite PWA Plugin` | Experiência de aplicativo no mobile. |
 
 ---
 
@@ -49,26 +33,23 @@ src/
 
 ### 1. Sistema de Autenticação (`/services/AuthService.ts`)
 Implementa um fluxo de segurança robusto utilizando **Firebase Authentication**. 
-- **ProtectedRoute**: Garante que apenas usuários autenticados acessem a galeria.
-- **LoginPage**: Uma interface premium com efeitos de brilho neon e validação em tempo real.
+- **ProtectedRoute**
+- **LoginPage**
 
 ### 2. O Motor da Galeria (`/pages/GalleryPage.tsx`)
 A peça central do projeto. Utiliza o componente `AchievementCard` para renderizar conquistas com:
-- **Lazy Loading**: Carregamento sob demanda para performance.
-- **PaginationControls**: Navegação fluida entre páginas de itens.
-- **ActivityTicker**: Um feed dinâmico que exibe as últimas interações.
+- **Lazy Loading**
+- **Pagination**
+- **ActivityTicker**
 
 ### 3. Gerenciamento de Dados (`/components/gallery/CreateItemModal.tsx`)
 Um formulário inteligente de alta complexidade que gerencia:
-- **Upload Inteligente**: Integração com Cloudinary para redimensionamento automático de imagens.
-- **Detecção de Duplicatas**: Evita a criação de conquistas repetidas.
-- **Feedback Visual**: Estados de "carregando" e "sucesso" animados.
+- **Smart Upload**
+- **Duplicate Invoice Detection**
+- **Visual FeedBack**
 
 ### 4. Experiência PWA & Mobile
-O sistema é 100% instalável. Através do `vite-plugin-pwa`, o usuário pode adicionar o KryptonitaMpeg à tela inicial do celular, garantindo:
-- Cache offline de assets críticos.
-- Splash screens personalizadas.
-- Navegação por gestos otimizada.
+O sistema é 100% instalável. Através do `vite-plugin-pwa`, o usuário pode adicionar o KryptonitaMpeg à tela inicial do celular
 
 ---
 
@@ -107,10 +88,11 @@ VITE_RAWG_API_KEY=...
 
 ---
 
-## 📝 Notas de Desenvolvimento
-- **Clean Code**: Funções curtas e tipagem TypeScript em 100% dos arquivos.
-- **SEO**: Tags meta e estrutura semântica para indexação e acessibilidade.
-- **PWA**: Configurações de manifesto e service worker no `vite.config.ts`.
-
+## 📝 Próximos Updates
+- **Página de Métricas** --em andamento--
+- **Personalização de Perfil**
+- **WishList**
+- **Rating de Atividades**
+- **Mais...**
 ---
-*Desenvolvido com foco em excelência visual e performance extrema.*
+*Desenvolvido com foco em resolver problemas!*
